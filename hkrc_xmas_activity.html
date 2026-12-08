@@ -259,66 +259,24 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- 第三站：Gemini AI 提示詞貼上與生成區                     -->
+        <!-- 第三站：Gemini AI 魔法繪圖站                             -->
         <!-- ======================================================= -->
         <section id="section-gemini" class="station-card scroll-mt-24 bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-indigo-400">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-indigo-100">
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 border-2 border-indigo-400 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                        ✨
-                    </div>
-                    <div>
-                        <span class="inline-block bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">第三站</span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Gemini AI 魔法繪圖站</h2>
-                    </div>
+            <div class="flex items-center gap-3 mb-5 pb-3 border-b-2 border-indigo-100">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 border-2 border-indigo-400 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                    ✨
                 </div>
-                <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn-bounce bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2.5 rounded-2xl text-sm flex items-center justify-center gap-2 shadow border-b-4 border-indigo-900">
-                    <i class="fa-solid fa-wand-magic-sparkles text-yellow-300"></i> 直接前往 Gemini AI
+                <div>
+                    <span class="inline-block bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">第三站</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Gemini AI 魔法繪圖站</h2>
+                </div>
+            </div>
+
+            <div class="py-2 text-center">
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn-bounce inline-flex items-center justify-center gap-3 w-full sm:w-auto sm:min-w-[340px] bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-extrabold text-base sm:text-lg py-4 px-8 rounded-2xl shadow-xl border-b-4 border-indigo-900">
+                    <i class="fa-solid fa-wand-magic-sparkles text-yellow-300 text-xl"></i>
+                    <span>前往Gemini AI 以提示詞施展魔法</span>
                 </a>
-            </div>
-
-            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 sm:p-4 mb-4 text-xs sm:text-sm text-indigo-950 font-semibold leading-relaxed">
-                <p class="font-extrabold text-indigo-700 mb-1">💡 為什麼這裡有一個「Prompt 貼上整理區」？</p>
-                <p>因為 Google 官網安全機制限制外部網頁直接內嵌登入視窗，我們特別準備了這個魔法整理盒！請把你在「聖誕 AI 創卡魔法屋」選好的句子貼在下方（還可以點選魔法加料按鈕），再按一鍵複製並開啟 <strong>Gemini AI</strong> 直接貼上生成圖片！</p>
-            </div>
-
-            <!-- Prompt 貼上與加料區 -->
-            <div class="space-y-3">
-                <label for="gemini-prompt-box" class="block font-extrabold text-slate-700 text-sm">
-                    📝 步驟 1：在這裡貼上或修改你的聖誕卡片 Prompt：
-                </label>
-                <textarea
-                    id="gemini-prompt-box"
-                    rows="3"
-                    placeholder="例如：請幫我畫一張聖誕賀卡，主角是「可愛小企鵝」，正在「戴紅色聖誕帽」，身處在「夢幻飄雪夜空」，使用「3D 立體繪本」風格畫出來！"
-                    class="w-full p-3.5 rounded-2xl border-2 border-indigo-300 focus:border-indigo-600 focus:outline-none text-sm sm:text-base font-semibold bg-slate-50 text-slate-800 shadow-inner">請幫我畫一張溫馨可愛的聖誕賀卡，主角是「可愛小企鵝」，正在「戴紅色聖誕帽」，身處在「夢幻飄雪夜空」，使用「3D 立體繪本」風格畫出來！</textarea>
-
-                <!-- 一鍵加入魔法詞彙 -->
-                <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <span class="text-xs font-extrabold text-slate-500">✨ 點擊加料：</span>
-                    <button type="button" onclick="appendMagicTag('畫面充滿閃亮星光與溫暖金色光芒')" class="btn-bounce bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded-xl text-xs border border-amber-300">
-                        + 閃亮星光
-                    </button>
-                    <button type="button" onclick="appendMagicTag('旁邊有很多彩繪聖誕禮物盒')" class="btn-bounce bg-red-100 hover:bg-red-200 text-red-900 font-bold px-3 py-1.5 rounded-xl text-xs border border-red-300">
-                        + 聖誕禮物盒
-                    </button>
-                    <button type="button" onclick="appendMagicTag('天空中出現夢幻七彩極光')" class="btn-bounce bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold px-3 py-1.5 rounded-xl text-xs border border-teal-300">
-                        + 夢幻極光
-                    </button>
-                    <button type="button" onclick="appendMagicTag('卡片上方寫著 Merry Christmas 藝術字')" class="btn-bounce bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold px-3 py-1.5 rounded-xl text-xs border border-purple-300">
-                        + 加上 Merry Christmas
-                    </button>
-                </div>
-
-                <!-- 複製並前往 Gemini AI 按鈕 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <button type="button" onclick="copyGeminiPrompt(false)" class="btn-bounce bg-slate-700 hover:bg-slate-800 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow flex items-center justify-center gap-2 text-sm sm:text-base border-b-4 border-slate-900">
-                        <i class="fa-regular fa-copy"></i> 步驟 2A：只複製 Prompt
-                    </button>
-                    <button type="button" onclick="copyGeminiPrompt(true)" class="btn-bounce bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-sm sm:text-base border-b-4 border-indigo-900">
-                        <i class="fa-solid fa-rocket text-yellow-300"></i> 步驟 2B：複製並開啟 Gemini AI
-                    </button>
-                </div>
             </div>
         </section>
 
@@ -500,7 +458,7 @@
         }
 
         // ==========================================
-        // 2. 友善 Toast 提示框（絕不使用 alert）
+        // 3. YouTube 播放器環境檢測（防止無 Referer 環境出現錯誤 153）
         // ==========================================
         let toastTimer = null;
         function showToast(message) {
